@@ -48,28 +48,63 @@
                 transform: translateY(0);
             }
         }
-        .delay-200 { animation-delay: 0.2s; }
-        .delay-400 { animation-delay: 0.4s; }
+        
+        /* Modal Animation */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        .modal-exit {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .modal-exit-active {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.2s ease-in, transform 0.2s ease-in;
+        }
+
+        /* AI Section Gradient */
+        .ai-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .sparkle-btn {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
     </style>
 </head>
 <body class="font-sans text-gray-800 antialiased bg-gray-50">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm transition-all duration-300" id="navbar">
+    <nav class="fixed w-full z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <div class="flex-shrink-0 flex items-center">
-                    <span class="font-serif text-2xl font-bold text-brand-900 tracking-tight">
+                    <span class="font-serif text-2xl font-bold text-brand-900 tracking-tight cursor-pointer" onclick="window.scrollTo(0,0)">
                         <i class="fas fa-feather-alt text-brand-600 mr-2"></i>THE BELIEVERS
                     </span>
                 </div>
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#home" class="text-gray-600 hover:text-brand-600 font-medium transition">Home</a>
                     <a href="#about" class="text-gray-600 hover:text-brand-600 font-medium transition">About</a>
+                    <a href="#ai-mentor" class="text-gray-600 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-600 font-bold transition">AI Mentor ✨</a>
                     <a href="#mission" class="text-gray-600 hover:text-brand-600 font-medium transition">Our Purpose</a>
-                    <a href="#register" class="px-5 py-2.5 bg-brand-600 text-white font-semibold rounded-full hover:bg-brand-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                        Register Now
-                    </a>
+                    <button onclick="openModal()" class="px-5 py-2.5 bg-brand-600 text-white font-semibold rounded-full hover:bg-brand-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Add Institution
+                    </button>
                 </div>
                 <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
@@ -84,8 +119,9 @@
             <div class="px-4 pt-2 pb-6 space-y-1 shadow-lg">
                 <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">Home</a>
                 <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">About</a>
+                <a href="#ai-mentor" onclick="toggleMobileMenu()" class="block px-3 py-3 text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 rounded-md">AI Mentor ✨</a>
                 <a href="#mission" onclick="toggleMobileMenu()" class="block px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">Our Purpose</a>
-                <a href="#register" onclick="toggleMobileMenu()" class="block px-3 py-3 text-base font-medium text-brand-600 hover:bg-gray-50 rounded-md">Register Now</a>
+                <button onclick="toggleMobileMenu(); openModal();" class="w-full text-left px-3 py-3 text-base font-medium text-brand-600 hover:bg-gray-50 rounded-md">Add Institution</button>
             </div>
         </div>
     </nav>
@@ -106,9 +142,9 @@
                     A student-led initiative committed to understanding and overcoming the challenges children face on their journey toward achieving bigger dreams.
                 </p>
                 <div class="mt-10 flex justify-center gap-4">
-                    <a href="#register" class="px-8 py-4 bg-white text-brand-900 font-bold rounded-full shadow-lg hover:bg-gray-50 transition transform hover:-translate-y-1">
-                        Join the Movement
-                    </a>
+                    <button onclick="openModal()" class="px-8 py-4 bg-white text-brand-900 font-bold rounded-full shadow-lg hover:bg-gray-50 transition transform hover:-translate-y-1">
+                        Partner With Us
+                    </button>
                     <a href="#mission" class="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-full hover:bg-white/10 transition">
                         Learn More
                     </a>
@@ -157,8 +193,108 @@
         </div>
     </section>
 
+    <!-- GEMINI AI MENTOR SECTION -->
+    <section id="ai-mentor" class="py-20 bg-white relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500"></div>
+        <div class="absolute right-0 top-1/4 w-64 h-64 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        <div class="absolute left-0 bottom-1/4 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center p-2 bg-purple-100 rounded-full mb-4">
+                    <span class="text-purple-700 font-bold px-3 text-sm flex items-center gap-2">
+                        <i class="fas fa-robot"></i> Powered by Gemini AI
+                    </span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">
+                    AI Dream Mentor ✨
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Sometimes we need a little spark to dream bigger. Talk to our AI mentor to discover new paths or overcome the hurdles holding you back.
+                </p>
+            </div>
+
+            <!-- AI Interface Card -->
+            <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+                
+                <!-- Sidebar / Controls -->
+                <div class="md:w-1/3 bg-gray-50 p-6 border-r border-gray-100 flex flex-col">
+                    <h3 class="font-bold text-gray-800 mb-6 uppercase text-sm tracking-wider">Choose a Mode</h3>
+                    
+                    <button onclick="setAIMode('dream')" id="btn-dream" class="ai-mode-btn active mb-3 text-left p-4 rounded-xl border transition-all duration-300 flex items-center gap-3 bg-white border-purple-200 shadow-sm ring-2 ring-purple-100">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900">Dream Pathfinder</div>
+                            <div class="text-xs text-gray-500">Discover future careers</div>
+                        </div>
+                    </button>
+
+                    <button onclick="setAIMode('confidence')" id="btn-confidence" class="ai-mode-btn text-left p-4 rounded-xl border border-transparent hover:bg-white hover:shadow-sm transition-all duration-300 flex items-center gap-3 grayscale opacity-70 hover:grayscale-0 hover:opacity-100">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                            <i class="fas fa-shield-heart"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900">Confidence Booster</div>
+                            <div class="text-xs text-gray-500">Overcome challenges</div>
+                        </div>
+                    </button>
+
+                    <div class="mt-auto pt-6 text-xs text-gray-400">
+                        <p><i class="fas fa-info-circle mr-1"></i> This AI provides guidance only. Always consult with teachers and parents for major decisions.</p>
+                    </div>
+                </div>
+
+                <!-- Chat / Interaction Area -->
+                <div class="md:w-2/3 p-6 md:p-8 flex flex-col relative">
+                    
+                    <!-- Dream Mode Intro -->
+                    <div id="intro-dream" class="mode-intro">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Explore Your Future 🚀</h3>
+                        <p class="text-gray-600 mb-6">Tell us what you love (e.g., "drawing, space, helping people"), and we'll suggest some amazing dreams and careers for you!</p>
+                    </div>
+
+                    <!-- Confidence Mode Intro (Hidden) -->
+                    <div id="intro-confidence" class="mode-intro hidden">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Build Confidence 🛡️</h3>
+                        <p class="text-gray-600 mb-6">What's worrying you? (e.g., "I'm scared of math exams"). We'll give you practical steps to believe in yourself.</p>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="relative mb-6">
+                        <textarea id="ai-input" class="w-full h-32 p-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none transition" placeholder="I love playing video games and solving puzzles..."></textarea>
+                        <div class="absolute bottom-3 right-3 text-xs text-gray-400">Powered by Gemini</div>
+                    </div>
+
+                    <button onclick="callGemini()" id="generate-btn" class="w-full py-4 rounded-xl text-white font-bold shadow-lg transform active:scale-95 transition-all sparkle-btn flex items-center justify-center gap-2">
+                        <span>Inspire Me With Gemini ✨</span>
+                    </button>
+
+                    <!-- Response Area (Initially Hidden) -->
+                    <div id="ai-response-container" class="hidden mt-6 flex-grow overflow-y-auto border-t border-gray-100 pt-6">
+                        <h4 class="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                            <i class="fas fa-sparkles text-yellow-500"></i> AI Mentor Says:
+                        </h4>
+                        <div id="ai-response-text" class="prose text-gray-700 text-sm leading-relaxed whitespace-pre-line">
+                            <!-- Response goes here -->
+                        </div>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="ai-loading" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center z-20">
+                        <div class="w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin mb-4"></div>
+                        <p class="text-purple-600 font-medium animate-pulse">Consulting the AI Mentor...</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Purpose/Mission Section -->
-    <section id="mission" class="py-20 bg-white">
+    <section id="mission" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-base text-brand-600 font-semibold tracking-wide uppercase">Our Mission</h2>
@@ -167,53 +303,43 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="p-8 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
+                <!-- Cards (Keeping content same as before) -->
+                <div class="p-8 bg-white rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
                     <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-600 transition duration-300">
                         <i class="fas fa-search text-brand-600 text-xl group-hover:text-white transition"></i>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Explore Challenges</h3>
                     <p class="text-gray-600">An initiative started by students who aim to explore the diverse challenges children encounter while dreaming big.</p>
                 </div>
-
-                <!-- Card 2 -->
-                <div class="p-8 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
+                <div class="p-8 bg-white rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
                     <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-600 transition duration-300">
                         <i class="fas fa-bullhorn text-brand-600 text-xl group-hover:text-white transition"></i>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Spread Awareness</h3>
                     <p class="text-gray-600">A revolutionary step to spread awareness about the competitive environment ahead.</p>
                 </div>
-
-                <!-- Card 3 -->
-                <div class="p-8 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
+                 <div class="p-8 bg-white rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
                     <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-600 transition duration-300">
                         <i class="fas fa-lightbulb text-brand-600 text-xl group-hover:text-white transition"></i>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Confidence & Curiosity</h3>
                     <p class="text-gray-600">We focus heavily on nurturing self-confidence and sparking intellectual curiosity in young learners.</p>
                 </div>
-
-                <!-- Card 4 -->
-                <div class="p-8 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
+                 <div class="p-8 bg-white rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
                     <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-600 transition duration-300">
                         <i class="fas fa-compass text-brand-600 text-xl group-hover:text-white transition"></i>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Guidance & Exposure</h3>
                     <p class="text-gray-600">Our mission is to provide proper guidance, motivation, and real-world exposure to children.</p>
                 </div>
-
-                <!-- Card 5 -->
-                <div class="p-8 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
+                 <div class="p-8 bg-white rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
                     <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-600 transition duration-300">
                         <i class="fas fa-heart text-brand-600 text-xl group-hover:text-white transition"></i>
                     </div>
                     <h3 class="text-xl font-bold text-gray-900 mb-3">Supportive Environment</h3>
                     <p class="text-gray-600">We work to create a space where every child feels encouraged to dream without limits.</p>
                 </div>
-
-                <!-- Card 6 -->
-                <div class="p-8 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
+                 <div class="p-8 bg-white rounded-xl border border-gray-100 hover:shadow-lg transition duration-300 group">
                     <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-600 transition duration-300">
                         <i class="fas fa-shapes text-brand-600 text-xl group-hover:text-white transition"></i>
                     </div>
@@ -224,57 +350,21 @@
         </div>
     </section>
 
-    <!-- Registration/Event Section -->
-    <section id="register" class="py-20 bg-brand-900 relative overflow-hidden">
-        <!-- Decorative Circles -->
+    <!-- Call to Action Section -->
+    <section class="py-20 bg-brand-900 relative overflow-hidden">
         <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-brand-800 opacity-50"></div>
         <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand-800 opacity-50"></div>
-
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
-                <div class="flex flex-col md:flex-row">
-                    <div class="md:w-1/2 p-10 bg-gray-50 flex flex-col justify-center">
-                        <h3 class="text-2xl font-serif font-bold text-gray-900 mb-4">Upcoming Assessment</h3>
-                        <p class="text-gray-600 mb-6">Take the first step towards a brighter future. Join our assessment program designed to test aptitude and life skills.</p>
-                        
-                        <div class="space-y-4">
-                            <div class="flex items-center">
-                                <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 mr-4">
-                                    <i class="fas fa-pencil-alt"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-500 font-semibold uppercase">Format</p>
-                                    <p class="text-gray-900 font-bold">OMR Based Exam</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center">
-                                <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 mr-4">
-                                    <i class="fas fa-tag"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-500 font-semibold uppercase">Registration Fee</p>
-                                    <p class="text-gray-900 font-bold">₹200 Only</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="md:w-1/2 p-10 bg-brand-600 text-white flex flex-col justify-center text-center">
-                        <h3 class="text-3xl font-bold mb-2">Register Now</h3>
-                        <p class="text-brand-100 mb-8">Secure your spot today.</p>
-                        
-                        <form onsubmit="event.preventDefault(); document.getElementById('success-modal').classList.remove('hidden');" class="space-y-4">
-                            <input type="text" placeholder="Student Name" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 placeholder-brand-100 text-white focus:outline-none focus:ring-2 focus:ring-white focus:bg-white/20 transition" required>
-                            <input type="email" placeholder="Email Address" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 placeholder-brand-100 text-white focus:outline-none focus:ring-2 focus:ring-white focus:bg-white/20 transition" required>
-                            <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 placeholder-brand-100 text-white focus:outline-none focus:ring-2 focus:ring-white focus:bg-white/20 transition" required>
-                            
-                            <button type="submit" class="w-full py-3 px-6 bg-white text-brand-600 font-bold rounded-lg hover:bg-gray-100 transition shadow-lg transform hover:-translate-y-0.5">
-                                Submit & Pay ₹200
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+             <div class="inline-block p-4 rounded-full bg-brand-800 text-brand-300 mb-6">
+                <i class="fas fa-handshake text-3xl"></i>
+             </div>
+             <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-6">Join Us in Making a Difference</h2>
+             <p class="text-xl text-brand-100 mb-10 max-w-2xl mx-auto">
+                 We are actively looking for educational partners to help us reach more students. Register your institution today.
+             </p>
+             <button onclick="openModal()" class="px-10 py-4 bg-white text-brand-900 font-bold rounded-full shadow-2xl hover:bg-gray-100 transition transform hover:-translate-y-1 text-lg">
+                 Add Your Institution Now
+             </button>
         </div>
     </section>
 
@@ -290,14 +380,298 @@
                     <p class="text-gray-400 text-sm leading-relaxed">
                         Inspiring students to dream big and preparing them for the challenges of tomorrow.
                     </p>
-                    <div class="flex space-x-4 mt-6">
-                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
                 </div>
-                
                 <!-- Links -->
                 <div class="col-span-1">
-                    <h4 class="text-sm font-semibold text-gray-300 uppe
+                    <h4 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white text-sm transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white text-sm transition">About Us</a></li>
+                        <li><a href="#mission" class="text-gray-400 hover:text-white text-sm transition">Our Purpose</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div class="col-span-1">
+                    <h4 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">Contact Info</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-user text-brand-500 mt-1 mr-3"></i>
+                            <span class="text-gray-400 text-sm">Founder: Anup Kumar Pandey</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-brand-500 mt-1 mr-3"></i>
+                            <span class="text-gray-400 text-sm">contact@thebelievers.org</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 The Believers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP MODAL -->
+    <div id="institution-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeModal()"></div>
+
+            <!-- Modal Panel -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full modal-enter" id="modal-panel">
+                
+                <!-- Modal Header -->
+                <div class="bg-brand-600 px-6 py-4 flex justify-between items-center">
+                    <h3 class="text-lg leading-6 font-bold text-white flex items-center" id="modal-title">
+                        <i class="fas fa-university mr-2"></i> Add Your Institution
+                    </h3>
+                    <button onclick="closeModal()" class="text-brand-200 hover:text-white focus:outline-none">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="px-6 py-6 bg-white">
+                    <div id="form-container">
+                        <p class="text-gray-600 mb-4 text-sm">Please fill in the details below. This will open WhatsApp to send the request directly to our team.</p>
+                        
+                        <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">School / Institution Name</label>
+                                <input id="schoolName" type="text" class="w-full px-4 py-2 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Address</label>
+                                <input id="address" type="text" class="w-full px-4 py-2 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Authority Name</label>
+                                <input id="authority" type="text" class="w-full px-4 py-2 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Contact No.</label>
+                                    <input id="contact" type="tel" class="w-full px-4 py-2 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition" required>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Email</label>
+                                    <input id="email" type="email" class="w-full px-4 py-2 rounded-lg bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition" required>
+                                </div>
+                            </div>
+
+                            <div class="pt-4">
+                                <button type="submit" class="w-full py-3 px-6 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition shadow-md hover:shadow-lg flex items-center justify-center">
+                                    <i class="fab fa-whatsapp mr-2 text-xl"></i> Send Request on WhatsApp
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Fallback Link Container (Initially Hidden) -->
+                    <div id="fallback-container" class="hidden text-center pt-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-2xl text-green-600"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-2">Request Generated!</h4>
+                        <p class="text-sm text-gray-500 mb-6">If WhatsApp did not open automatically, please click the button below.</p>
+                        
+                        <a id="fallback-link" href="#" target="_blank" class="inline-block w-full py-3 px-6 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition shadow-md hover:shadow-lg">
+                            <i class="fab fa-whatsapp mr-2"></i> Open WhatsApp Now
+                        </a>
+                        
+                        <button onclick="resetModal()" class="mt-4 text-sm text-gray-500 hover:text-gray-700 underline">
+                            Close & Start Over
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API KEY SETUP
+        const apiKey = ""; // Will be injected by runtime environment
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('institution-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const formContainer = document.getElementById('form-container');
+        const fallbackContainer = document.getElementById('fallback-container');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalPanel.classList.remove('modal-enter');
+                modalPanel.classList.add('modal-enter-active');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalPanel.classList.remove('modal-enter-active');
+            modalPanel.classList.add('modal-exit-active');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalPanel.classList.remove('modal-exit-active');
+                modalPanel.classList.add('modal-enter');
+                setTimeout(resetModalUI, 300); 
+            }, 200);
+        }
+        
+        function resetModal() {
+            closeModal();
+            setTimeout(resetModalUI, 300);
+        }
+
+        function resetModalUI() {
+            formContainer.classList.remove('hidden');
+            fallbackContainer.classList.add('hidden');
+            const inputs = document.querySelectorAll('#institution-modal input');
+            inputs.forEach(input => input.value = '');
+        }
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const schoolName = document.getElementById('schoolName').value;
+            const address = document.getElementById('address').value;
+            const authority = document.getElementById('authority').value;
+            const contact = document.getElementById('contact').value;
+            const email = document.getElementById('email').value;
+
+            const message = 
+`*New Institution Partner Request*
+
+*Institution Details:*
+---------------------
+*Name:* ${schoolName}
+*Address:* ${address}
+
+*Authority Contact:*
+---------------------
+*Name:* ${authority}
+*Phone:* ${contact}
+*Email:* ${email}
+
+_Sent from The Believers Website_`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=919060491532&text=${encodedMessage}`;
+            
+            formContainer.classList.add('hidden');
+            fallbackContainer.classList.remove('hidden');
+            document.getElementById('fallback-link').href = whatsappUrl;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // --- AI FEATURE LOGIC ---
+        let currentAIMode = 'dream';
+
+        function setAIMode(mode) {
+            currentAIMode = mode;
+            
+            // Toggle Buttons
+            const btnDream = document.getElementById('btn-dream');
+            const btnConf = document.getElementById('btn-confidence');
+            
+            // Classes for Active State
+            const activeClasses = ['bg-white', 'border-purple-200', 'shadow-sm', 'ring-2', 'ring-purple-100', 'grayscale-0', 'opacity-100'];
+            const inactiveClasses = ['border-transparent', 'hover:bg-white', 'hover:shadow-sm', 'grayscale', 'opacity-70'];
+
+            if (mode === 'dream') {
+                btnDream.classList.add(...activeClasses);
+                btnDream.classList.remove(...inactiveClasses);
+                btnConf.classList.remove(...activeClasses);
+                btnConf.classList.add(...inactiveClasses);
+
+                document.getElementById('intro-dream').classList.remove('hidden');
+                document.getElementById('intro-confidence').classList.add('hidden');
+                document.getElementById('ai-input').placeholder = "I love playing video games, solving puzzles, and helping my friends...";
+                document.getElementById('generate-btn').querySelector('span').innerText = "Discover My Future ✨";
+            } else {
+                btnConf.classList.add(...activeClasses);
+                btnConf.classList.remove(...inactiveClasses);
+                btnDream.classList.remove(...activeClasses);
+                btnDream.classList.add(...inactiveClasses);
+
+                document.getElementById('intro-confidence').classList.remove('hidden');
+                document.getElementById('intro-dream').classList.add('hidden');
+                document.getElementById('ai-input').placeholder = "I'm really scared of speaking in front of the class...";
+                document.getElementById('generate-btn').querySelector('span').innerText = "Get Advice ✨";
+            }
+
+            // Hide response on mode switch
+            document.getElementById('ai-response-container').classList.add('hidden');
+        }
+
+        async function callGemini() {
+            const input = document.getElementById('ai-input').value.trim();
+            if (!input) {
+                alert("Please type something first!");
+                return;
+            }
+
+            // Show Loading
+            document.getElementById('ai-loading').classList.remove('hidden');
+            document.getElementById('ai-response-container').classList.add('hidden');
+
+            let systemPrompt = "";
+            let userPrompt = "";
+
+            if (currentAIMode === 'dream') {
+                systemPrompt = "You are 'The Believers AI Mentor'. Your goal is to suggest exciting careers, hobbies, and big dreams for children based on their interests. Be encouraging, inspiring, and list 3 specific paths they could take. Keep language simple and safe for minors.";
+                userPrompt = `The child's interests are: "${input}". Suggest 3 amazing future paths/careers and 1 actionable skill to learn today.`;
+            } else {
+                systemPrompt = "You are 'The Believers AI Mentor'. Your goal is to help children overcome fear, anxiety, or challenges. Provide comforting, practical, and step-by-step advice. Be empathetic and empowering. Keep language simple and safe for minors.";
+                userPrompt = `The child is facing this challenge: "${input}". Provide a short motivational message and 3 small, practical steps to overcome this.`;
+            }
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: userPrompt
+                            }]
+                        }],
+                        systemInstruction: {
+                            parts: [{
+                                text: systemPrompt
+                            }]
+                        }
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error.message);
+                }
+
+                const resultText = data.candidates[0].content.parts[0].text;
+                
+                // Display Result
+                const responseDiv = document.getElementById('ai-response-text');
+                responseDiv.innerHTML = resultText.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); // Basic bold formatting
+                
+                document.getElementById('ai-response-container').classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Gemini Error:", error);
+                alert("Oops! The AI Mentor is having trouble connecting right now. Please try again later.");
+            } finally {
+                document.getElementById('ai-loading').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
